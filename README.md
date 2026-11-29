@@ -27,7 +27,7 @@ Everything stays in your browser (`localStorage`). There's no backend, no accoun
 
 ## Run it locally
 
-It's a static site with no build step and no dependencies. Serve the folder with any static server, for example:
+It's a static site with no build step and no dependencies. On Windows, double-click `start.bat`: it serves the folder with Python and opens the app. Or serve the folder with any static server, for example:
 
 ```bash
 python -m http.server 8080
