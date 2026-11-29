@@ -27,13 +27,18 @@ Everything stays in your browser (`localStorage`). There's no backend, no accoun
 
 ## Run it locally
 
-It's a static site with no build step and no dependencies. On Windows, double-click `start.bat`: it serves the folder with Python and opens the app. Or serve the folder with any static server, for example:
+Open `index.html` in your browser. No server or install is needed.
+
+## Editing the code
+
+The source is split into ES modules under `js/`. The page loads `js/app.js`, a single bundled script built from them, because browsers block ES modules on `file://`. After changing anything in `js/`, rebuild it (needs [Node.js](https://nodejs.org/)):
 
 ```bash
-python -m http.server 8080
+npm install
+npm run build      # or `npm run watch` to rebuild on every save
 ```
 
-Then open http://localhost:8080. Opening `index.html` straight from disk won't work, because browsers block ES modules on `file://`.
+Commit `js/app.js` together with your source changes, since that's the file the page actually runs.
 
 To publish it, enable **GitHub Pages** on the repository (Settings → Pages → deploy from the `main` branch, root folder).
 
@@ -42,7 +47,8 @@ To publish it, enable **GitHub Pages** on the repository (Settings → Pages →
 ```
 index.html            page shell
 css/styles.css        all styles (light and dark themes)
-js/main.js            routing, top bar, presets
+js/app.js             generated bundle the page loads (don't edit)
+js/main.js            entry point: routing, top bar, presets
 js/catalog.js         categories, stat tables, class-override definitions
 js/data/settings.js   the settings catalog (keys, defaults, descriptions)
 js/data/classes.js    class-name suggestions
@@ -56,7 +62,7 @@ js/ui/                views, controls, output panel, import dialog
 
 Setting keys, defaults and file placement come from the [ARK wiki's server configuration page](https://ark.wiki.gg/wiki/Server_configuration).
 Some settings are inherited from ARK: Survival Evolved and are marked "unknown" for ASA on the wiki. They are included because they very likely still work, but they haven't been verified on ASA.
-If a setting is wrong or missing, fix its entry in `js/data/settings.js`. Each entry is a plain object.
+If a setting is wrong or missing, fix its entry in `js/data/settings.js` (each entry is a plain object), then run `npm run build`.
 
 ## License
 

@@ -1,0 +1,13 @@
+{
+  "name": "ark-settings",
+  "private": true,
+  "description": "ARK: Survival Ascended server settings builder",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild js/main.js --bundle --format=iife --target=es2020 --legal-comments=none --banner:js=\"/* Generated from js/ by npm run build. Do not edit. */\" --outfile=js/app.js",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

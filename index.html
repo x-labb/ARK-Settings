@@ -10,7 +10,8 @@
   <script>
     try { const t = localStorage.getItem('ark-settings:theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
   </script>
-  <script type="module" src="js/main.js"></script>
+  <!-- js/app.js is built from js/main.js with `npm run build`. A classic script, so the page also works opened from disk. -->
+  <script defer src="js/app.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -53,14 +54,5 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <noscript><p class="noscript">This app needs JavaScript.</p></noscript>
-  <script>
-    // Browsers block ES modules on file://, so main.js never runs. Say why instead of showing an empty page.
-    if (location.protocol === 'file:') {
-      document.getElementById('main').innerHTML =
-        '<p class="noscript"><strong>The settings can’t load when index.html is opened straight from disk.</strong><br>' +
-        'Browsers block the app’s scripts on <code>file://</code>. Double-click <code>start.bat</code> in this folder instead, ' +
-        'or run <code>python -m http.server 8080</code> here and open <a href="http://localhost:8080">http://localhost:8080</a>.</p>';
-    }
-  </script>
 </body>
 </html>
